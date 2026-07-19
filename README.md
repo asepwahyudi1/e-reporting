@@ -1,58 +1,123 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SPPG E-Reporting - Kegiatan Harian
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web responsif untuk mencatat, mendokumentasikan, memonitor, dan merekap kegiatan harian operasional di SPPG Tegaldatar, Kecamatan Maniis. Menggantikan pencatatan manual menjadi sistem digital terintegrasi yang andal dengan dukungan grafik interaktif serta ekspor laporan PDF & Excel.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Daftar Isi
+1. [Prasyarat Sistem](#prasyarat-sistem)
+2. [Langkah-Langkah Instalasi](#langkah-langkah-instalasi)
+3. [Akun Login Demo](#akun-login-demo)
+4. [Dokumentasi Diagram & PlantUML](#dokumentasi-diagram--plantuml)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Prasyarat Sistem
+Pastikan komputer Anda sudah terpasang perkakas berikut sebelum memulai instalasi:
+* **PHP 8.3 / PHP 8.4**
+* **Composer** (untuk PHP packages)
+* **Node.js** (v20+) & **npm** (untuk build assets frontend)
+* **MySQL / MariaDB** (atau **SQLite** sebagai opsi database lokal)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Langkah-Langkah Instalasi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Ikuti langkah-langkah di bawah ini untuk mengunduh dan menjalankan aplikasi di komputer lokal Anda:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### 1. Kloning Repositori
+Jalankan perintah clone di terminal Anda:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/asepwahyudi1/e-reporting.git
+cd e-reporting
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Instalasi Dependensi PHP & Frontend
+Unduh semua library dependencies yang dibutuhkan aplikasi:
+```bash
+# Instal package PHP via Composer (termasuk Breeze, DomPDF, & Laravel Excel)
+composer install
 
-## Contributing
+# Instal Node packages untuk aset CSS/JS
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Konfigurasi Environment File
+Salin file contoh konfigurasi `.env` bawaan:
+```bash
+cp .env.example .env
+```
+Buka file `.env` yang baru dibuat di editor teks Anda, dan sesuaikan pengaturan koneksi database Anda (misalnya jika menggunakan MySQL/MariaDB):
+```ini
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_ereporting
+DB_USERNAME=root
+DB_PASSWORD=
+```
+*(Catatan: Jika Anda ingin menggunakan SQLite lokal tanpa menyalakan server MySQL, Anda cukup mengubah `DB_CONNECTION=sqlite` dan buat file kosong dengan perintah `touch database/database.sqlite`)*.
 
-## Code of Conduct
+### 4. Generate Application Key
+```bash
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 5. Jalankan Migrasi & Database Seeder
+Jalankan perintah migrasi tabel beserta seeder untuk mempopulasikan akun demo dan data sampel kegiatan:
+```bash
+php artisan migrate:fresh --seed
+```
 
-## Security Vulnerabilities
+### 6. Hubungkan Folder File Upload (Storage Link)
+Buat symlink agar foto dokumentasi kegiatan yang diupload petugas dapat diakses dari browser:
+```bash
+php artisan storage:link
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 7. Menjalankan Aplikasi
+Buka dua tab terminal baru untuk menjalankan server lokal:
+* **Tab 1: Menjalankan Server Laravel (PHP)**
+  ```bash
+  php artisan serve
+  ```
+* **Tab 2: Menjalankan Server Vite (Asset Compiler)**
+  ```bash
+  npm run dev
+  ```
+Aplikasi Anda kini dapat diakses melalui browser pada alamat **`http://localhost:8000`**.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun Login Demo
+
+Gunakan kredensial berikut untuk masuk ke sistem:
+
+| Peran (Role) | Alamat Email | Kata Sandi | Status |
+|---|---|---|---|
+| **Admin SPPG** | `admin@sppg.com` | `password` | Aktif |
+| **Petugas Lapangan** | `petugas@sppg.com` | `password` | Aktif |
+
+---
+
+## Dokumentasi Diagram & PlantUML
+
+Semua diagram pemodelan sistem (UML) disimpan di dalam folder **`docs/diagram/`**:
+* **Use Case Diagram:** `usecase.puml`
+* **Activity Diagrams:** `activity-*.puml` (terpisah per use case)
+* **Sequence Diagrams:** `sequence-*.puml` (terpisah per use case)
+* **Class Diagram:** `class-diagram.puml`
+* **Entity Relationship Diagram (ERD):** `erd.puml`
+
+### Cara Menampilkan Preview Diagram di VS Code:
+
+Untuk menampilkan grafis visual dari file `.puml` secara instan di dalam VS Code, Anda perlu memasang ekstensi **PlantUML**:
+
+1. Buka menu **Extensions** di VS Code (`Ctrl+Shift+X` di Windows / `Cmd+Shift+X` di macOS).
+2. Cari dan instal ekstensi bernama **PlantUML** (oleh *jebbs*).
+3. Buka salah satu file diagram (misal: `docs/diagram/erd.puml`).
+4. Tekan tombol pintas berikut untuk menampilkan jendela preview di sebelah editor:
+   * **macOS:** Tekan tombol **`Option + D`**
+   * **Windows / Linux:** Tekan tombol **`Alt + D`**
+
+*(Alternatif: Anda juga bisa menekan `Ctrl+Shift+P` / `Cmd+Shift+P` untuk membuka Command Palette, ketik **"PlantUML: Preview Current Diagram"**, lalu tekan Enter).*
