@@ -1,0 +1,64 @@
+@startuml
+actor User
+boundary EditActivityView
+control ActivityController
+entity ActivityPolicy
+entity ActivityModel
+entity ActivityImageModel
+database StorageDisk
+
+User -> EditActivityView : Pilih Kegiatan & Klik "Edit"
+EditActivityView -> ActivityController : GET /activities/{id}/edit
+activate ActivityController
+ActivityController -> ActivityPolicy : Cek Izin Edit (update)
+activate ActivityPolicy
+ActivityPolicy --> ActivityController : Diizinkan (True)
+deactivate ActivityPolicy
+
+ActivityController --> EditActivityView : Tampilkan Form Edit dengan Data Lama
+deactivate ActivityController
+
+User -> EditActivityView : Ubah Data, Tandai Hapus Foto, Pilih Foto Baru
+User -> EditActivityView : Klik "Simpan Perubahan"
+EditActivityView -> ActivityController : PUT /activities/{id} (data)
+activate ActivityController
+
+ActivityController -> ActivityController : Validasi Input
+alt Validasi Gagal
+  ActivityController --> EditActivityView : Kembali dengan Error Validasi
+else Validasi Berhasil
+  ActivityController -> ActivityModel : Update Activity Record
+  activate ActivityModel
+  ActivityModel --> ActivityController : Sukses
+  deactivate ActivityModel
+  
+  alt Ada Foto Ditandai Hapus
+    loop Tiap Foto Dihapus
+      ActivityController -> StorageDisk : Hapus File Foto
+      activate StorageDisk
+      StorageDisk --> ActivityController : Sukses
+      deactivate StorageDisk
+      ActivityController -> ActivityImageModel : Hapus Record Foto
+      activate ActivityImageModel
+      ActivityImageModel --> ActivityController : Sukses
+      deactivate ActivityImageModel
+    end
+  end
+  
+  alt Ada Foto Baru Diupload
+    loop Tiap Foto Baru
+      ActivityController -> StorageDisk : Simpan Foto ke Storage
+      activate StorageDisk
+      StorageDisk --> ActivityController : Path File
+      deactivate StorageDisk
+      ActivityController -> ActivityImageModel : Create Image Record
+      activate ActivityImageModel
+      ActivityImageModel --> ActivityController : Sukses
+      deactivate ActivityImageModel
+    end
+  end
+  
+  ActivityController --> EditActivityView : Redirect ke Detail & Tampilkan Notifikasi Sukses
+  deactivate ActivityController
+end
+@endum

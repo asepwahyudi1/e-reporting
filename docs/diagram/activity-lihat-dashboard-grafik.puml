@@ -1,0 +1,18 @@
+@startuml
+|Pengguna|
+start
+:Buka Halaman Dashboard;
+|Sistem|
+:Hitung Total Seluruh Kegiatan;
+:Hitung Kegiatan Hari Ini;
+:Hitung Kegiatan Bulan Ini;
+:Hitung Jumlah Petugas Aktif;
+:Ambil Data Kegiatan 12 Bulan Terakhir (Grafik);
+:Ambil 5 Kegiatan Terbaru;
+:Kirim Data ke View Dashboard;
+|Pengguna|
+:Lihat Widget Ringkasan Angka;
+:Lihat Grafik Aktivitas Bulanan (Chart.js);
+:Lihat Feed Aktivitas Terbaru;
+stop
+@endum

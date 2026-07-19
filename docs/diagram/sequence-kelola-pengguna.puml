@@ -1,0 +1,23 @@
+@startuml
+actor Admin
+boundary UserManagementView
+control UserController
+entity UserModel
+
+Admin -> UserManagementView : Masuk Menu User & Pilih "Tambah Pengguna"
+Admin -> UserManagementView : Input Nama, Email, Sandi, Peran, Status & Klik Daftarkan
+UserManagementView -> UserController : POST /users (data)
+activate UserController
+
+UserController -> UserController : Validasi Form (Email unik, Sandi min 8)
+alt Validasi Gagal
+  UserController --> UserManagementView : Kembali dengan Pesan Error
+else Validasi Berhasil
+  UserController -> UserModel : Create User (data terenkripsi)
+  activate UserModel
+  UserModel --> UserController : User Instance
+  deactivate UserModel
+  UserController --> UserManagementView : Redirect & Tampilkan Notifikasi Sukses
+  deactivate UserController
+end
+@endum

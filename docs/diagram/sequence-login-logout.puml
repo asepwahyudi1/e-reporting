@@ -1,0 +1,46 @@
+@startuml
+actor User
+boundary LoginView
+control AuthController
+entity UserTable
+database SessionDB
+
+User -> LoginView : Buka Halaman & Input Kredensial
+User -> LoginView : Klik "Masuk"
+LoginView -> AuthController : POST /login (email, password)
+activate AuthController
+
+AuthController -> AuthController : Validasi Form
+alt Form Tidak Valid
+  AuthController --> LoginView : Kembali dengan Pesan Error Validasi
+else Form Valid
+  AuthController -> UserTable : Cari Pengguna berdasarkan Email
+  activate UserTable
+  UserTable --> AuthController : Data Pengguna (Password hash, Status)
+  deactivate UserTable
+  
+  AuthController -> AuthController : Cek Password & Status Aktif
+  alt Kredensial Salah / Akun Nonaktif
+    AuthController --> LoginView : Kembali dengan Pesan Error Autentikasi
+  else Kredensial Valid & Akun Aktif
+    AuthController -> SessionDB : Buat Session Login
+    activate SessionDB
+    SessionDB --> AuthController : Session ID
+    deactivate SessionDB
+    
+    AuthController --> LoginView : Redirect ke Dashboard
+    deactivate AuthController
+    
+    User -> LoginView : Akses Dashboard
+    User -> LoginView : Klik "Logout"
+    LoginView -> AuthController : POST /logout
+    activate AuthController
+    AuthController -> SessionDB : Hapus Session
+    activate SessionDB
+    SessionDB --> AuthController : Sukses
+    deactivate SessionDB
+    AuthController --> LoginView : Redirect ke Login
+    deactivate AuthController
+  end
+end
+@endum

@@ -1,0 +1,17 @@
+@startuml
+|Pengguna|
+start
+:Buka Daftar Kegiatan;
+:Ketik Kata Kunci Pencarian (Pencarian Global);
+:Pilih Filter Kategori / Status / Tanggal / Petugas;
+:Pilih Urutan (Terbaru / Terlama);
+:Klik "Filter" / Submit;
+|Sistem|
+:Susun Query Berdasarkan Input Filter;
+:Jalankan Query ke Database;
+:Lakukan Pagination Hasil Query (9 per Halaman);
+:Kembalikan Hasil ke View;
+|Pengguna|
+:Lihat Grid / Kartu Kegiatan Terfilter;
+stop
+@endum

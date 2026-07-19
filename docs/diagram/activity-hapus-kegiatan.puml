@@ -1,0 +1,20 @@
+@startuml
+|Pengguna|
+start
+:Pilih Kegiatan yang Ingin Dihapus;
+:Klik Tombol "Hapus";
+:Konfirmasi Dialog Penghapusan;
+|Sistem|
+:Cek Otorisasi (Policy);
+if (User == Admin?) then (Ya)
+  :Ambil Semua Foto Terkait Kegiatan;
+  :Hapus Semua File Foto Terkait dari Disk Storage;
+  :Hapus Record Foto di Tabel `activity_images`;
+  :Hapus Record Kegiatan di Tabel `activities`;
+  :Tampilkan Notifikasi Sukses;
+  :Redirect ke Halaman Utama Kegiatan;
+else (Tidak)
+  :Tampilkan Error 403 (Akses Ditolak);
+endif
+stop
+@endum

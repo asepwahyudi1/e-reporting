@@ -1,0 +1,41 @@
+@startuml
+skinparam actorStyle awesome
+left to right direction
+
+actor "Petugas Lapangan" as petugas
+actor "Admin SPPG" as admin
+
+rectangle "Sistem E-Reporting SPPG Tegaldatar" {
+  usecase "Login & Logout" as UC_Login
+  usecase "Kelola Profil Saya" as UC_Profile
+  usecase "Lihat Dashboard & Grafik" as UC_Dashboard
+  usecase "Input Kegiatan Harian" as UC_Create_Act
+  usecase "Cari & Filter Riwayat Kegiatan" as UC_Read_Act
+  usecase "Edit Kegiatan Sendiri" as UC_Update_Own_Act
+  
+  usecase "Edit Seluruh Kegiatan" as UC_Update_All_Act
+  usecase "Hapus Kegiatan" as UC_Delete_Act
+  usecase "Kelola Pengguna\n(CRUD User)" as UC_Manage_User
+  usecase "Cetak & Ekspor Rekap Laporan\n(PDF/Excel/Print)" as UC_Export_Report
+}
+
+' Hubungan Aktor Petugas
+petugas --> UC_Login
+petugas --> UC_Profile
+petugas --> UC_Dashboard
+petugas --> UC_Create_Act
+petugas --> UC_Read_Act
+petugas --> UC_Update_Own_Act
+
+' Hubungan Aktor Admin
+admin --> UC_Login
+admin --> UC_Profile
+admin --> UC_Dashboard
+admin --> UC_Create_Act
+admin --> UC_Read_Act
+admin --> UC_Update_All_Act
+admin --> UC_Delete_Act
+admin --> UC_Manage_User
+admin --> UC_Export_Report
+
+@endum

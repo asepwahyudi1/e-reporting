@@ -1,0 +1,101 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class User {
+  +id : int
+  +name : string
+  +email : string
+  +password : string
+  +role : string
+  +status : string
+  +email_verified_at : datetime
+  +remember_token : string
+  +created_at : timestamp
+  +updated_at : timestamp
+  +activities() : Relation
+  +isAdmin() : bool
+  +isPetugas() : bool
+  +isActive() : bool
+}
+
+class Activity {
+  +id : int
+  +title : string
+  +description : text
+  +location : string
+  +activity_date : date
+  +category : string
+  +status : string
+  +created_by : int
+  +created_at : timestamp
+  +updated_at : timestamp
+  +user() : Relation
+  +images() : Relation
+}
+
+class ActivityImage {
+  +id : int
+  +activity_id : int
+  +image : string
+  +created_at : timestamp
+  +updated_at : timestamp
+  +activity() : Relation
+}
+
+class DashboardController {
+  +index() : View
+}
+
+class ActivityController {
+  +index(request: Request) : View
+  +create() : View
+  +store(request: Request) : RedirectResponse
+  +show(activity: Activity) : View
+  +edit(activity: Activity) : View
+  +update(request: Request, activity: Activity) : RedirectResponse
+  +destroy(activity: Activity) : RedirectResponse
+}
+
+class UserController {
+  +index(request: Request) : View
+  +create() : View
+  +store(request: Request) : RedirectResponse
+  +edit(user: User) : View
+  +update(request: Request, user: User) : RedirectResponse
+  +destroy(user: User) : RedirectResponse
+  -authorizeAdmin() : void
+}
+
+class ReportController {
+  +index(request: Request) : View
+  +exportPdf(request: Request) : Response
+  +exportExcel(request: Request) : Response
+  -authorizeAdmin() : void
+}
+
+class ActivitiesExport {
+  -activities : Collection
+  +__construct(activities : Collection)
+  +collection() : Collection
+  +headings() : array
+  +map(activity : Activity) : array
+}
+
+class ActivityPolicy {
+  +viewAny(user: User) : bool
+  +view(user: User, activity: Activity) : bool
+  +create(user: User) : bool
+  +update(user: User, activity: Activity) : bool
+  +delete(user: User, activity: Activity) : bool
+}
+
+User "1" -- "0..*" Activity : created_by >
+Activity "1" *-- "0..*" ActivityImage : owns >
+
+ActivityController ..> Activity : uses
+ActivityController ..> ActivityPolicy : checks
+ReportController ..> Activity : queries
+ReportController ..> ActivitiesExport : creates
+UserController ..> User : manages
+
+@endum

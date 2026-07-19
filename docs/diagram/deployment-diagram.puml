@@ -1,0 +1,31 @@
+@startuml
+skinparam actorStyle awesome
+left to right direction
+
+node "<<device>>\n:UserClient" as client {
+  node "<<executionEnvironment>>\nBrowser" as browser {
+    component "Alpine JS / Chart JS" as frontend_logic
+    component "Blade Views" as UI
+  }
+}
+
+node "<<device>>\n:WebServer" as webserver {
+  node "<<executionEnvironment>>\nPHP 8.4 (PHP-FPM)" as php_env {
+    component "Laravel 12 Application" as laravel {
+      component "Application Logic\n(Controllers & Policies)" as logic
+      component "Route Handler" as router
+      component "Eloquent ORM" as orm
+    }
+  }
+}
+
+node "<<device>>\n:DatabaseServer" as dbserver {
+  node "<<executionEnvironment>>\nMySQL / MariaDB" as db_env {
+    database "db_ereporting" as mysql
+  }
+}
+
+client -- webserver : <<use>>\nHTTP/HTTPS
+webserver -- dbserver : <<use>>\nPDO MySQL Driver
+
+@endum

@@ -1,0 +1,37 @@
+@startuml
+|Pengguna|
+start
+:Buka Halaman Login;
+:Masukkan Email & Password;
+:Klik Tombol "Masuk";
+|Sistem|
+:Validasi Form Input;
+if (Email & Password Terisi?) then (Ya)
+  :Cari Pengguna di Database;
+  if (Pengguna Ditemukan & Password Cocok?) then (Ya)
+    if (Status Pengguna == Active?) then (Ya)
+      :Buat Session Login;
+      :Redirect ke Dashboard;
+      |Pengguna|
+      :Lihat Dashboard;
+      :Pilih Menu "Keluar";
+      |Sistem|
+      :Hapus Session Login;
+      :Redirect ke Halaman Login;
+      stop
+    else (Tidak)
+      |Sistem|
+      :Tampilkan Pesan "Akun Nonaktif";
+      end
+    endif
+  else (Tidak)
+    |Sistem|
+    :Tampilkan Pesan "Kredensial Salah";
+    end
+  endif
+else (Tidak)
+  |Sistem|
+  :Tampilkan Pesan "Email & Password Wajib Diisi";
+  end
+endif
+@endum

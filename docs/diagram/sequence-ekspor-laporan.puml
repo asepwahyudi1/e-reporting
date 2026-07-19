@@ -1,0 +1,45 @@
+@startuml
+actor Admin
+boundary ReportView
+control ReportController
+entity ActivityModel
+control DomPdfLibrary
+control ExcelLibrary
+
+Admin -> ReportView : Masuk Menu Laporan & Pilih Filter Periode
+Admin -> ReportView : Klik "Ekspor PDF"
+ReportView -> ReportController : GET /reports/pdf (filters)
+activate ReportController
+
+ReportController -> ActivityModel : Ambil data Kegiatan berdasar filter
+activate ActivityModel
+ActivityModel --> ReportController : Collection Data Kegiatan
+deactivate ActivityModel
+
+ReportController -> DomPdfLibrary : loadView('reports.pdf', data)
+activate DomPdfLibrary
+DomPdfLibrary -> DomPdfLibrary : Konversi HTML ke binary PDF
+DomPdfLibrary --> ReportController : PDF file stream
+deactivate DomPdfLibrary
+
+ReportController --> ReportView : Kirim response file PDF download
+deactivate ReportController
+
+Admin -> ReportView : Klik "Ekspor Excel"
+ReportView -> ReportController : GET /reports/excel (filters)
+activate ReportController
+
+ReportController -> ActivityModel : Ambil data Kegiatan berdasar filter
+activate ActivityModel
+ActivityModel --> ReportController : Collection Data Kegiatan
+deactivate ActivityModel
+
+ReportController -> ExcelLibrary : download(new ActivitiesExport(data))
+activate ExcelLibrary
+ExcelLibrary -> ExcelLibrary : Compile data ke format XLSX
+ExcelLibrary --> ReportController : XLSX file stream
+deactivate ExcelLibrary
+
+ReportController --> ReportView : Kirim response file XLSX download
+deactivate ReportController
+@endum

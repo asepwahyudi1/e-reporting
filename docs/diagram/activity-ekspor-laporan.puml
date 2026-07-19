@@ -1,0 +1,36 @@
+@startuml
+|Admin|
+start
+:Masuk ke Menu "Laporan Kerja";
+:Tentukan Filter Periode Tanggal (Mulai & Selesai);
+:Pilih Filter Tambahan (Kategori, Status, Petugas);
+:Pilih Tipe Aksi Ekspor;
+choice
+  :Klik "Cetak Print";
+  |Sistem|
+  :Sembunyikan Navigasi & Sidebar via CSS Media Print;
+  :Buka Dialog Print Browser;
+  |Admin|
+  
+  or
+  
+  :Klik "Ekspor PDF";
+  |Sistem|
+  :Jalankan Query Sesuai Filter;
+  :Rangkai Data ke Layout Blade PDF;
+  :Gunakan DomPDF untuk Compile HTML ke PDF;
+  :Kirim File PDF ke Browser (Download);
+  |Admin|
+
+  or
+  
+  :Klik "Ekspor Excel";
+  |Sistem|
+  :Jalankan Query Sesuai Filter;
+  :Map Data Kegiatan ke Kolom Excel;
+  :Gunakan Laravel Excel untuk Compile;
+  :Kirim File Excel (.xlsx) ke Browser (Download);
+  |Admin|
+endchoice
+stop
+@endum

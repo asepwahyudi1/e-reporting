@@ -1,0 +1,49 @@
+@startuml
+|Admin|
+start
+:Masuk ke Menu "Kelola Pengguna";
+:Lihat Tabel Daftar Pengguna;
+choice
+  :Tambah Pengguna;
+  :Isi Nama, Email, Peran, Status, & Sandi;
+  :Klik "Daftarkan";
+  |Sistem|
+  :Validasi (Email Unik, Sandi Min 8);
+  if (Valid?) then (Ya)
+    :Simpan Pengguna Baru;
+    :Notifikasi Sukses;
+  else (Tidak)
+    :Tampilkan Pesan Error;
+  endif
+  |Admin|
+  
+  or
+  
+  :Pilih Pengguna & Klik "Edit";
+  :Ubah Peran/Status/Password Baru;
+  :Klik "Simpan Perubahan";
+  |Sistem|
+  :Validasi Email & Password Baru;
+  if (Valid?) then (Ya)
+    :Update Pengguna di Database;
+    :Notifikasi Sukses;
+  else (Tidak)
+    :Tampilkan Pesan Error;
+  endif
+  |Admin|
+
+  or
+  
+  :Pilih Pengguna & Klik "Hapus";
+  :Konfirmasi Hapus;
+  |Sistem|
+  if (Bukan Akun Diri Sendiri?) then (Ya)
+    :Hapus Pengguna dari Database;
+    :Notifikasi Sukses;
+  else (Tidak)
+    :Tampilkan Error "Tidak Bisa Hapus Diri Sendiri";
+  endif
+  |Admin|
+endchoice
+stop
+@endum

@@ -1,0 +1,47 @@
+@startuml
+' hide the spot
+hide circle
+
+' avoid problems with angled crows feet
+skinparam linetype ortho
+
+entity "users" as users {
+  *id : INT <<PK>>
+  --
+  *name : VARCHAR(255)
+  *email : VARCHAR(255) <<UNIQUE>>
+  *password : VARCHAR(255)
+  *role : VARCHAR(50)
+  *status : VARCHAR(50)
+  email_verified_at : TIMESTAMP
+  remember_token : VARCHAR(100)
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "activities" as activities {
+  *id : INT <<PK>>
+  --
+  *title : VARCHAR(255)
+  *description : TEXT
+  *location : VARCHAR(255)
+  *activity_date : DATE
+  *category : VARCHAR(100)
+  *status : VARCHAR(50)
+  *created_by : INT <<FK>>
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "activity_images" as activity_images {
+  *id : INT <<PK>>
+  --
+  *activity_id : INT <<FK>>
+  *image : VARCHAR(255)
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+users ||--o{ activities : "created_by"
+activities ||--o{ activity_images : "owns"
+@endum

@@ -1,0 +1,17 @@
+@startuml
+|Pengguna|
+start
+:Masuk ke Menu "Profil Saya";
+:Lihat Informasi Profil Saat Ini;
+:Ubah Nama, Email, atau Kata Sandi Baru;
+:Klik "Simpan Perubahan";
+|Sistem|
+:Validasi Form Profil & Password;
+if (Validasi Berhasil?) then (Ya)
+  :Update Data Pengguna di Database;
+  :Tampilkan Pesan "Profil Berhasil Diperbarui";
+else (Tidak)
+  :Tampilkan Pesan Validasi Error;
+endif
+stop
+@endum

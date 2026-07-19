@@ -1,0 +1,36 @@
+@startuml
+|Pengguna|
+start
+:Pilih Kegiatan yang Ingin Diubah;
+:Klik Tombol "Edit";
+|Sistem|
+:Cek Otorisasi (Policy);
+if (User == Admin ATAU Pencipta Kegiatan?) then (Ya)
+  :Tampilkan Form Edit dengan Data Lama;
+  |Pengguna|
+  :Ubah Informasi Kegiatan;
+  :Centang Foto Lama yang Ingin Dihapus (Opsional);
+  :Pilih Foto Baru untuk Ditambahkan (Opsional);
+  :Klik "Simpan Perubahan";
+  |Sistem|
+  :Validasi Input & Foto Baru;
+  if (Validasi Sukses & Total Foto <= 10?) then (Ya)
+    :Update Data di Tabel `activities`;
+    if (Ada Foto Ditandai Hapus?) then (Ya)
+      :Hapus File Foto dari Storage;
+      :Hapus Record dari Tabel `activity_images`;
+    endif
+    if (Ada Foto Baru Diupload?) then (Ya)
+      :Upload Foto ke Storage;
+      :Simpan Path ke Tabel `activity_images`;
+    endif
+    :Tampilkan Notifikasi Sukses;
+    :Redirect ke Detail Kegiatan;
+  else (Tidak)
+    :Tampilkan Error Validasi;
+  endif
+else (Tidak)
+  :Tampilkan Error 403 (Akses Ditolak);
+endif
+stop
+@endum

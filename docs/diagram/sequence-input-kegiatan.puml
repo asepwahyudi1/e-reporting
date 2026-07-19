@@ -1,0 +1,40 @@
+@startuml
+actor Petugas
+boundary CreateActivityView
+control ActivityController
+entity ActivityModel
+entity ActivityImageModel
+database StorageDisk
+
+Petugas -> CreateActivityView : Input Judul, Deskripsi, Lokasi, Kategori, Foto
+Petugas -> CreateActivityView : Klik "Simpan Kegiatan"
+CreateActivityView -> ActivityController : POST /activities (data, files)
+activate ActivityController
+
+ActivityController -> ActivityController : Validasi Input & Kapasitas File
+alt Validasi Gagal
+  ActivityController --> CreateActivityView : Kembali dengan Error Validasi
+else Validasi Berhasil
+  ActivityController -> ActivityModel : Create Activity (data, created_by)
+  activate ActivityModel
+  ActivityModel --> ActivityController : Activity Instance (ID)
+  deactivate ActivityModel
+  
+  alt Ada Lampiran Foto
+    loop Tiap File Foto
+      ActivityController -> StorageDisk : Simpan File ke /public/activities
+      activate StorageDisk
+      StorageDisk --> ActivityController : Path File
+      deactivate StorageDisk
+      
+      ActivityController -> ActivityImageModel : Create Image Record (activity_id, path)
+      activate ActivityImageModel
+      ActivityImageModel --> ActivityController : Sukses
+      deactivate ActivityImageModel
+    end
+  end
+  
+  ActivityController --> CreateActivityView : Redirect ke Indeks & Tampilkan Notifikasi Sukses
+  deactivate ActivityController
+end
+@endum
