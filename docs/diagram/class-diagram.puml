@@ -73,6 +73,12 @@ class ReportController {
   -authorizeAdmin() : void
 }
 
+class ProfileController {
+  +edit(request: Request) : View
+  +update(request: Request) : RedirectResponse
+  +destroy(request: Request) : RedirectResponse
+}
+
 class ActivitiesExport {
   -activities : Collection
   +__construct(activities : Collection)
@@ -97,5 +103,6 @@ ActivityController ..> ActivityPolicy : checks
 ReportController ..> Activity : queries
 ReportController ..> ActivitiesExport : creates
 UserController ..> User : manages
+ProfileController ..> User : updates
 
 @endum

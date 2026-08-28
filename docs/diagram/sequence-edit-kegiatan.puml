@@ -1,5 +1,5 @@
 @startuml
-actor User
+actor "Petugas Lapangan / Admin SPPG" as User
 boundary EditActivityView
 control ActivityController
 entity ActivityPolicy

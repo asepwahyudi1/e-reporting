@@ -1,5 +1,5 @@
 @startuml
-|Pengguna|
+|Admin SPPG|
 start
 :Pilih Kegiatan yang Ingin Dihapus;
 :Klik Tombol "Hapus";

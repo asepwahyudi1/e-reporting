@@ -6,36 +6,43 @@ actor "Petugas Lapangan" as petugas
 actor "Admin SPPG" as admin
 
 rectangle "Sistem E-Reporting SPPG Tegaldatar" {
-  usecase "Login & Logout" as UC_Login
-  usecase "Kelola Profil Saya" as UC_Profile
-  usecase "Lihat Dashboard & Grafik" as UC_Dashboard
-  usecase "Input Kegiatan Harian" as UC_Create_Act
-  usecase "Cari & Filter Riwayat Kegiatan" as UC_Read_Act
-  usecase "Edit Kegiatan Sendiri" as UC_Update_Own_Act
+  usecase "Login" as UC_Login
+  usecase "Logout" as UC_Logout
+  usecase "Lihat Dashboard" as UC_Dashboard
+  usecase "Kelola Profil" as UC_Profile
+  usecase "Input Kegiatan" as UC_Input
+  usecase "Edit Kegiatan" as UC_Edit
+  usecase "Hapus Kegiatan" as UC_Delete
+  usecase "Cari & Filter Kegiatan" as UC_Search
+  usecase "Kelola Pengguna" as UC_Users
+  usecase "Laporan" as UC_Report
   
-  usecase "Edit Seluruh Kegiatan" as UC_Update_All_Act
-  usecase "Hapus Kegiatan" as UC_Delete_Act
-  usecase "Kelola Pengguna\n(CRUD User)" as UC_Manage_User
-  usecase "Cetak & Ekspor Rekap Laporan\n(PDF/Excel/Print)" as UC_Export_Report
+  usecase "Upload Dokumentasi" as UC_Upload
 }
 
-' Hubungan Aktor Petugas
+' Hubungan Aktor Petugas Lapangan (Kiri)
 petugas --> UC_Login
-petugas --> UC_Profile
+petugas --> UC_Logout
 petugas --> UC_Dashboard
-petugas --> UC_Create_Act
-petugas --> UC_Read_Act
-petugas --> UC_Update_Own_Act
+petugas --> UC_Profile
+petugas --> UC_Input
+petugas --> UC_Edit
+petugas --> UC_Search
 
-' Hubungan Aktor Admin
-admin --> UC_Login
-admin --> UC_Profile
-admin --> UC_Dashboard
-admin --> UC_Create_Act
-admin --> UC_Read_Act
-admin --> UC_Update_All_Act
-admin --> UC_Delete_Act
-admin --> UC_Manage_User
-admin --> UC_Export_Report
+' Hubungan Aktor Admin SPPG (Kanan)
+UC_Login <-- admin
+UC_Logout <-- admin
+UC_Dashboard <-- admin
+UC_Profile <-- admin
+UC_Input <-- admin
+UC_Edit <-- admin
+UC_Search <-- admin
+UC_Delete <-- admin
+UC_Users <-- admin
+UC_Report <-- admin
+
+' Hubungan Include / Extend
+UC_Upload ..> UC_Input : <<extend>>
+UC_Upload ..> UC_Edit : <<extend>>
 
 @endum

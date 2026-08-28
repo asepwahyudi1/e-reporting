@@ -1,5 +1,5 @@
 @startuml
-actor Petugas
+actor "Petugas Lapangan / Admin SPPG" as Petugas
 boundary CreateActivityView
 control ActivityController
 entity ActivityModel

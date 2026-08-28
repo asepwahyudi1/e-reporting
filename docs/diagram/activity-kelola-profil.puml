@@ -1,5 +1,5 @@
 @startuml
-|Pengguna|
+|Petugas Lapangan / Admin SPPG|
 start
 :Masuk ke Menu "Profil Saya";
 :Lihat Informasi Profil Saat Ini;

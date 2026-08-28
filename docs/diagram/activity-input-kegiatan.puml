@@ -1,26 +1,17 @@
 @startuml
-|Pengguna|
+|Petugas Lapangan / Admin SPPG|
 start
 :Masuk ke Menu "Kegiatan Harian";
 :Klik "Tambah Kegiatan";
-:Isi Form (Judul, Kategori, Lokasi, Tanggal, Deskripsi);
-:Pilih Foto Dokumentasi (Maksimal 10);
-:Pilih Status (Draft / Published);
+:Isi Form & Pilih Foto Dokumentasi;
 :Klik "Simpan";
 |Sistem|
-:Validasi Input Form;
-:Validasi File Foto (Maks 5MB per file, Format JPG/PNG/WEBP);
-if (Validasi Berhasil?) then (Ya)
-  :Simpan Data Kegiatan ke Tabel `activities`;
-  if (Ada File Foto?) then (Ya)
-    :Upload File Foto ke Storage;
-    :Simpan Path Foto ke Tabel `activity_images`;
-  endif
+:Validasi Form Input dan Berkas Foto;
+if (Validasi Sukses?) then (Ya)
+  :Simpan Kegiatan Baru & Berkas Foto;
   :Tampilkan Notifikasi Sukses;
-  :Redirect ke Daftar Kegiatan;
 else (Tidak)
-  :Tampilkan Notifikasi Error Validasi;
-  :Kembalikan ke Form Input;
+  :Tampilkan Pesan Error Validasi;
 endif
 stop
 @endum

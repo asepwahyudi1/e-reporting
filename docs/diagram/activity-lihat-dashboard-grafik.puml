@@ -1,5 +1,5 @@
 @startuml
-|Pengguna|
+|Petugas Lapangan / Admin SPPG|
 start
 :Buka Halaman Dashboard;
 |Sistem|
@@ -10,7 +10,7 @@ start
 :Ambil Data Kegiatan 12 Bulan Terakhir (Grafik);
 :Ambil 5 Kegiatan Terbaru;
 :Kirim Data ke View Dashboard;
-|Pengguna|
+|Petugas Lapangan / Admin SPPG|
 :Lihat Widget Ringkasan Angka;
 :Lihat Grafik Aktivitas Bulanan (Chart.js);
 :Lihat Feed Aktivitas Terbaru;

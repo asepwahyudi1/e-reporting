@@ -1,5 +1,5 @@
 @startuml
-|Pengguna|
+|Petugas Lapangan / Admin SPPG|
 start
 :Buka Daftar Kegiatan;
 :Ketik Kata Kunci Pencarian (Pencarian Global);
@@ -11,7 +11,7 @@ start
 :Jalankan Query ke Database;
 :Lakukan Pagination Hasil Query (9 per Halaman);
 :Kembalikan Hasil ke View;
-|Pengguna|
+|Petugas Lapangan / Admin SPPG|
 :Lihat Grid / Kartu Kegiatan Terfilter;
 stop
 @endum
